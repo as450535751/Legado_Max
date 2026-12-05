@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -154,6 +155,8 @@ class VideoPlayerActivity :
     private var isNew = true
     private var isStartingNew = false
     private var isFullScreen = false
+    private var fullscreenRotationOverridden = false
+    private var restoringOrientationUntil = 0L
     private var orientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
     private var menuCustomBtn: MenuItem? = null
 
@@ -600,10 +603,24 @@ class VideoPlayerActivity :
         }
     }
 
+    @SuppressLint("SourceLockedOrientationActivity")
+    internal fun rotateFullscreenFromControls() {
+        if (!isFullScreen) return
+        fullscreenRotationOverridden = true
+        requestedOrientation = if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        } else {
+            ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        }
+    }
+
     private fun toggleFullScreen() {
+        if (!isFullScreen && playerView.getFullWindowPlayer() != null) return
         isFullScreen = !isFullScreen
+        fullscreenRotationOverridden = false
         toggleSystemBar(!isFullScreen)
         if (isFullScreen) {
+            restoringOrientationUntil = 0L
             orientation = requestedOrientation
             requestedOrientation = if (VideoPlay.isPortraitVideo) {
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT // 竖屏
@@ -616,6 +633,8 @@ class VideoPlayerActivity :
             binding.quickJumpButtons.gone()
             playerView.startWindowFullscreen(this, false, false)
         } else {
+            // 恢复原方向可能回调 onConfigurationChanged，避免系统旋转又自动进入全屏。
+            restoringOrientationUntil = SystemClock.uptimeMillis() + 1500L
             requestedOrientation = orientation
             supportActionBar?.show()
             if (VideoPlay.book != null) {
@@ -625,7 +644,7 @@ class VideoPlayerActivity :
             // 快捷跳转和书籍详情无关，订阅源/直链播放退出全屏后同样要恢复
             updateQuickJumpButtonsState()
             playerView.postDelayed({
-                playerView.backFromFull(this)
+                if (!isFullScreen) playerView.backFromFull(this)
             }, if (VideoPlay.isPortraitVideo) 300 else 0)
             upView()
         }
@@ -641,6 +660,7 @@ class VideoPlayerActivity :
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
             window.addFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN)
+            if (SystemClock.uptimeMillis() < restoringOrientationUntil) return
             when (newConfig.orientation) {
                 Configuration.ORIENTATION_LANDSCAPE -> {
                     if (!VideoPlay.isPortraitVideo) {
@@ -689,7 +709,7 @@ class VideoPlayerActivity :
                         val aspectRatio = videoHeight.toFloat() / videoWidth.toFloat()
                         val isPortraitVideo = if (aspectRatio > 1.2) true else false
                         VideoPlay.isPortraitVideo = isPortraitVideo
-                        if (isFullScreen && isPortraitVideo) {
+                        if (isFullScreen && isPortraitVideo && !fullscreenRotationOverridden) {
                             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT // 提前进入了全屏，并且默认横屏了，纠正回来
                             return@post
                         }
