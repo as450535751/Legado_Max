@@ -17,24 +17,51 @@
     tools:visibility="visible">
 
     <LinearLayout
-        android:id="@+id/row_danmaku"
         android:layout_width="match_parent"
         android:layout_height="32dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
+        <!-- 没有弹幕的视频只隐藏开关，右侧的恢复入口要保留 -->
+        <LinearLayout
+            android:id="@+id/row_danmaku"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="32dp"
+                android:layout_height="wrap_content"
+                android:text="@string/video_danmaku"
+                android:textColor="#ffffff"
+                android:textSize="12sp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_danmaku"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- 一键还原：画面比例回到自适应，缩放回到 100% -->
         <TextView
-            android:layout_width="54dp"
-            android:layout_height="wrap_content"
-            android:text="@string/video_danmaku"
+            android:id="@+id/btn_reset_scale"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackground"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:text="@string/video_panel_reset"
             android:textColor="#ffffff"
             android:textSize="12sp" />
-
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/switch_danmaku"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -44,9 +71,9 @@
         android:orientation="horizontal">
 
         <TextView
-            android:layout_width="54dp"
+            android:layout_width="32dp"
             android:layout_height="wrap_content"
-            android:text="@string/video_aspect_ratio"
+            android:text="@string/video_panel_ratio"
             android:textColor="#ffffff"
             android:textSize="12sp" />
 
@@ -121,9 +148,9 @@
         android:orientation="horizontal">
 
         <TextView
-            android:layout_width="54dp"
+            android:layout_width="32dp"
             android:layout_height="wrap_content"
-            android:text="@string/video_size"
+            android:text="@string/video_panel_scale"
             android:textColor="#ffffff"
             android:textSize="12sp" />
 
@@ -158,7 +185,7 @@
         android:layout_height="32dp"
         android:background="?attr/selectableItemBackground"
         android:gravity="center_vertical"
-        android:text="@string/more_settings"
+        android:text="@string/video_panel_more"
         android:textColor="#ffffff"
         android:textSize="12sp" />
 

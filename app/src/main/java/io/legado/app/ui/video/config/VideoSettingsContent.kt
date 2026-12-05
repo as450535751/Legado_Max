@@ -17,8 +17,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.constant.EventBus
 import io.legado.app.model.VideoPlay
@@ -60,9 +62,13 @@ fun VideoSettingsContent(
     var skipIntroSeconds by remember { mutableIntStateOf(VideoPlay.skipIntroSeconds) }
     var skipOutroSeconds by remember { mutableIntStateOf(VideoPlay.skipOutroSeconds) }
 
+    // 竖屏窗口本身就窄，面板再收一点，避免几乎铺满屏宽；横屏保持通用上限
+    val configuration = LocalConfiguration.current
+    val portrait = configuration.screenHeightDp >= configuration.screenWidthDp
     AppAdaptiveDialog(
         title = stringResource(R.string.config_settings),
         onDismiss = onDismiss,
+        maxWidth = if (portrait) 320.dp else 560.dp,
         buttons = {
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.ok))

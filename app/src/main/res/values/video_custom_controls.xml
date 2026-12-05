@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="video_settings_end_margin">8dp</dimen>
+    <!-- 锁键占右侧 50dp 外边距和 32dp 按钮宽度，额外留 8dp 间隔。 -->
+    <dimen name="video_settings_lock_clearance">90dp</dimen>
+    <string name="video_battery_level">Battery %1$s</string>
+    <!-- 播放器快捷设置面板：标签统一两个字 -->
+    <string name="video_panel_ratio">Ratio</string>
+    <string name="video_panel_scale">Size</string>
+    <string name="video_panel_reset">Reset</string>
+    <string name="video_panel_more">More playback settings</string>
+</resources>

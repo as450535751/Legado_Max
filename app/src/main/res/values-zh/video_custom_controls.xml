@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_battery_level">电量 %1$s</string>
+    <string name="video_panel_ratio">比例</string>
+    <string name="video_panel_scale">缩放</string>
+    <string name="video_panel_reset">恢复</string>
+    <string name="video_panel_more">更多播放设置</string>
+</resources>

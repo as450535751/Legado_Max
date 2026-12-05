@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.sp
 import io.legado.app.R
 
 /** 整条快捷跳转栏的高度，想要更窄改这里即可 */
-private val QuickJumpBarHeight: Dp = 40.dp
+private val QuickJumpBarHeight: Dp = 32.dp
 
 /**
  * 快捷跳转按钮组件
@@ -103,7 +103,7 @@ private fun QuickJumpButton(
     contentDescription: String,
     onClick: () -> Unit
 ) {
-    // 图标与文字同一行，整条高度能压到 40dp；点击区域铺满整格高度和左右留白
+    // 图标和文字同排，点击区域铺满整行高度。
     Row(
         modifier = Modifier
             .fillMaxHeight()
